@@ -74,7 +74,7 @@
     [Install]
     WantedBy=multi-user.target
 
-5.2. Перезапустите демон:
+5.2. Сделайте daemon-reload:
 
     sudo systemctl daemon-reload
 
