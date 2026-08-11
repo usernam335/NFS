@@ -6,6 +6,22 @@
 
 # 1. Создать директории и файлы к ним
 
+
+
+Для задания я создал директорию /srv/share/ и в ней поддиректорию test_nfs. И файл success_txt
+
+
+<img width="541" height="125" alt="DIR" src="https://github.com/user-attachments/assets/205e98fb-2b6a-4e65-ac81-3050f2eab8cf" />
+
+       mkdir /srv/share/
+______________________________________________________________
+
+       mkdir /srv/share/test_nfs/
+______________________________________________________________
+
+       touch /srv/share/test_nfs/success_txt
+
+
 # Настройка NFS-сервера
 
 1. Установите необходимые пакеты:
@@ -44,7 +60,7 @@
 
 3.1. Добавьте строку с опцией sec=krb5pi:
 
-    /home/server2/test_nfs *(rw,sync,no_subtree_check,sec=krb5pi)
+    /srv/share/test_nfs *(rw,sync,no_subtree_check,sec=krb5pi)
 
 3.2.Примените изменения: 
 
@@ -90,8 +106,12 @@
 
     sudo systemctl enable rpc-gssd.service
 
+# 6. Смонтируйте файлы и проверьте монтирование:
+
+<img width="1285" height="184" alt="KERB!!!!!!!!!!!!!!!!!!!!!!!!!!!!" src="https://github.com/user-attachments/assets/e5238c0a-59c8-401b-847a-d93da5da1779" />
 
 
+       mount -t nfs4 -o sec=krb5i,vers=4.2 192.168.0.110:/srv/share/test_nfs/
 
 
 
