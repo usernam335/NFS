@@ -116,6 +116,25 @@ ______________________________________________________________
 
     sudo systemctl enable rpc-gssd.service
 
+# Настройка клиента
+
+# 1 Установите пакеты на клиенте:
+
+       sudo apt install nfs-common krb5-user
+
+# 2. Скопируйте keytab-файл и /etc/exports с сервера:
+
+
+<img width="1487" height="72" alt="KERB8" src="https://github.com/user-attachments/assets/b1b9d8a6-bc31-4cf8-883a-2dbd851ac2f0" />
+
+
+       scp -r  server2@192.168.0.110:/etc/krb.keytab /etc/
+
+# 3 Получите билет Kerberos (TGT) для текущего пользователя:
+
+       kinit -k -t /etc/krb5.keytab nfs/ubuntu.client.com@SERVER2.SRV.COM
+
+
 # 6. Смонтируйте файлы и проверьте монтирование:
 
 <img width="1285" height="184" alt="KERB!!!!!!!!!!!!!!!!!!!!!!!!!!!!" src="https://github.com/user-attachments/assets/e5238c0a-59c8-401b-847a-d93da5da1779" />
