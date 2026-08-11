@@ -52,13 +52,18 @@ ______________________________________________________________
 
 2.4. Проверьте добавление записей: 
 
+<img width="816" height="186" alt="лун" src="https://github.com/user-attachments/assets/bc68817e-6fee-45ae-86ce-6d4b4ff656eb" />
 
-    
-    sudo klist -e -k /etc/krb5.keytab
+       sudo klist -e -k /etc/krb5.keytab
 
 # 3 Настройте экспорт в /etc/exports. 
 
+
 3.1. Добавьте строку с опцией sec=krb5pi:
+
+
+<img width="1039" height="325" alt="учзще" src="https://github.com/user-attachments/assets/53f86fce-b9a6-408e-9971-bad9b271be34" />
+
 
     /srv/share/test_nfs *(rw,sync,no_subtree_check,sec=krb5pi)
 
@@ -77,7 +82,12 @@ ______________________________________________________________
 <img width="1077" height="206" alt="KERB4" src="https://github.com/user-attachments/assets/2566c13e-7731-4ee7-a386-bfbf633176aa" />
 
 
-4.2. В файле /etc/idmapd.conf укажите домен: Domain = example.com.
+4.2. В файле /etc/idmapd.conf укажите домен: 
+
+
+<img width="952" height="303" alt="швьф" src="https://github.com/user-attachments/assets/3e24f75d-a48a-4e35-94b4-b3a482d3c91c" />
+
+       Domain = example.com.
 
 
 # 5. Запустите и включите необходимые службы:
